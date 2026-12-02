@@ -1,231 +1,230 @@
 /* ==========================================================================
    Pôle Santé — site patients (white-label)
-   Polices auto-hébergées (aucun appel à Google Fonts : respect du RGPD)
+   Style aligné sur le site de la pharmacie (pharmacie-marigot.mesoigner.fr) :
+   fond blanc, Roboto, bleu marine #003D7C, vert #76B82A, bas de page gris clair,
+   photos posées sur un aplat vert décalé.
+   Polices auto-hébergées (aucun appel à Google Fonts : respect du RGPD).
    ========================================================================== */
 
-@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/barlow-latin-400-normal.woff2") format("woff2")}
-@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/barlow-latin-500-normal.woff2") format("woff2")}
-@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/barlow-latin-600-normal.woff2") format("woff2")}
-@font-face{font-family:"Barlow Semi Condensed";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2")}
-@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-style:normal;font-display:swap;src:url("../fonts/barlow-semi-condensed-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Roboto";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/roboto-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Roboto";font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/roboto-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Roboto";font-weight:700;font-style:normal;font-display:swap;src:url("../fonts/roboto-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Urbanist";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/urbanist-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Urbanist";font-weight:700;font-style:normal;font-display:swap;src:url("../fonts/urbanist-latin-700-normal.woff2") format("woff2")}
 
 :root{
-  /* Couleurs issues des logos Pôle Santé et Pharmacie du Marigot */
-  --encre:#1f2d4d;          /* bleu nuit : texte, titres */
-  --encre-doux:#46536f;     /* texte secondaire */
-  --bleu:#2694c9;           /* bleu du logo Pôle Santé (aplats, filets) */
-  --bleu-texte:#17678f;     /* version lisible en texte sur fond clair */
-  --bleu-pale:#e5f2f9;
-  --vert:#a6c93a;           /* vert du logo Pôle Santé */
-  --vert-pale:#eef5d4;
-  --vert-texte:#4d6a0a;
-  --accent:#c4313a;         /* boutons : corail foncé du logo client (contraste AA) */
-  --accent-fonce:#a52730;
-  --fond:#f6fafc;
+  --texte:#222222;
+  --texte-doux:#555b63;
+  --marine:#003d7c;          /* bleu de la pharmacie : bandeau, titres, boutons */
+  --marine-fonce:#002b58;
+  --marine-pale:#eaf1f8;
+  --vert:#76b82a;            /* vert de la pharmacie : aplats, puces, repères */
+  --vert-fonce:#477d0e;      /* vert lisible en texte et sur boutons (contraste AA) */
+  --vert-pale:#f1f8e8;
+  --corail:#ed6855;          /* corail de la pharmacie : petits accents */
+  --orange:#f39200;
+  --gris:#f3f3f3;
+  --filet:#e2e5e9;
   --blanc:#ffffff;
-  --filet:#d5e3ea;
-  --urgence:#fff4e5;
-  --urgence-bord:#e08a00;
+  --urgence:#fff6e8;
 
-  --f-texte:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --f-titre:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;
+  --accent:var(--marine);
+  --accent-fonce:var(--marine-fonce);
 
-  --r-grand:26px;
-  --r-moyen:16px;
-  --r-petit:10px;
-  --mesure:64ch;
+  --f-texte:"Roboto",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --f-titre:"Urbanist","Roboto",system-ui,sans-serif;
+
+  --r:5px;
+  --mesure:66ch;
   --gouttiere:clamp(1rem,4vw,2.5rem);
 }
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{
-  margin:0;background:var(--fond);color:var(--encre);
-  font-family:var(--f-texte);font-size:1.125rem;line-height:1.6;font-weight:400;
-}
+body{margin:0;background:var(--blanc);color:var(--texte);font-family:var(--f-texte);font-size:1.0625rem;line-height:1.65}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--bleu-texte);text-underline-offset:.18em;text-decoration-thickness:1px}
-a:hover{color:var(--encre)}
-:focus-visible{outline:3px solid var(--encre);outline-offset:3px;border-radius:4px}
+a{color:var(--marine);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--vert-fonce)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:2px}
 
-h1,h2,h3,h4{font-family:var(--f-titre);font-weight:700;line-height:1.08;letter-spacing:-.005em;margin:0 0 .5em;color:var(--encre)}
-h1{font-size:clamp(2.5rem,5.6vw,4.1rem)}
-h2{font-size:clamp(1.9rem,3.4vw,2.7rem)}
-h3{font-size:1.45rem;font-weight:600;line-height:1.15}
+h1,h2,h3{font-family:var(--f-titre);font-weight:700;line-height:1.12;margin:0 0 .5em;color:var(--marine)}
+h1{font-size:clamp(2.2rem,4.8vw,3.4rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.65rem,3vw,2.2rem)}
+h3{font-size:1.28rem;font-weight:700;line-height:1.2;color:var(--texte)}
 p{margin:0 0 1em;max-width:var(--mesure)}
 ul,ol{max-width:var(--mesure)}
-.chapo{font-size:1.28rem;line-height:1.5;color:var(--encre-doux);max-width:var(--mesure)}
+.chapo{font-size:1.2rem;line-height:1.55;color:var(--texte-doux);max-width:var(--mesure)}
 
-.conteneur{width:min(100% - 2*var(--gouttiere),1180px);margin-inline:auto}
-.etroit{width:min(100% - 2*var(--gouttiere),880px);margin-inline:auto}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.lien-evitement{position:absolute;left:1rem;top:-4rem;background:var(--encre);color:#fff;padding:.7rem 1.1rem;border-radius:var(--r-petit);z-index:100;transition:top .15s}
+.conteneur{width:min(100% - 2*var(--gouttiere),1160px);margin-inline:auto}
+.etroit{width:min(100% - 2*var(--gouttiere),860px);margin-inline:auto}
+.lien-evitement{position:absolute;left:1rem;top:-4rem;background:var(--marine);color:#fff;padding:.7rem 1.1rem;border-radius:var(--r);z-index:100}
 .lien-evitement:focus{top:1rem;color:#fff}
 
-/* ----- En-tête : logo Pôle Santé toujours présent, logo client en co-marque ----- */
-.entete{background:var(--blanc);border-bottom:1px solid var(--filet)}
-.entete__haut{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;padding-block:1rem .9rem}
+/* ----- En-tête : bandeau blanc (logos) + barre de navigation marine, comme le site de la pharmacie ----- */
+.entete{background:var(--blanc);box-shadow:0 1px 0 var(--filet)}
+.entete__haut{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;flex-wrap:wrap;padding-block:.9rem}
 .marque{display:block;flex:none}
-.marque img{height:58px;width:auto}
+.marque img{height:54px;width:auto}
 .cobrand{display:flex;align-items:center;gap:.8rem}
-.cobrand span{font-size:.95rem;color:var(--encre-doux)}
+.cobrand span{font-size:.92rem;color:var(--texte-doux);font-style:italic}
 .cobrand img{height:38px;width:auto}
-.nav{border-top:1px solid var(--filet)}
-.nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem .5rem;margin-block:0;padding:.5rem 0;max-width:none}
-.nav a{display:block;padding:.5rem .95rem;border-radius:999px;text-decoration:none;color:var(--encre);font-weight:500;font-size:1.02rem}
-.nav a:hover{background:var(--bleu-pale)}
-.nav a[aria-current="page"]{background:var(--encre);color:#fff}
+.nav{background:var(--marine)}
+.nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:0;margin-block:0;padding:0;max-width:none}
+.nav a{display:block;padding:.85rem 1.1rem;text-decoration:none;color:#fff;font-weight:500;font-size:1rem;border-bottom:4px solid transparent}
+.nav a:hover{background:var(--marine-fonce);color:#fff}
+.nav a[aria-current="page"]{border-bottom-color:var(--vert);background:var(--marine-fonce)}
 @media (max-width:640px){
-  .marque img{height:46px}
+  .marque img{height:44px}
   .cobrand span{display:none}
   .cobrand img{height:28px}
-  .nav ul{gap:.2rem}
-  .nav a{padding:.45rem .7rem;font-size:.98rem}
+  .nav ul{display:grid;grid-template-columns:1fr 1fr}
+  .nav a{padding:.7rem .8rem;font-size:.95rem}
 }
 
-/* ----- Boutons ----- */
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:999px;background:var(--accent);color:#fff;font-weight:600;font-size:1.05rem;text-decoration:none;border:2px solid var(--accent);transition:background .15s}
+/* ----- Boutons (coins à 5 px, comme la pharmacie) ----- */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.4rem;border-radius:var(--r);background:var(--accent);color:#fff;font-weight:500;font-size:1.02rem;text-decoration:none;border:2px solid var(--accent);transition:background .15s}
 .btn:hover{background:var(--accent-fonce);border-color:var(--accent-fonce);color:#fff}
-.btn--contour{background:transparent;color:var(--encre);border-color:var(--encre)}
-.btn--contour:hover{background:var(--encre);color:#fff;border-color:var(--encre)}
-.rangee-btn{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn--contour{background:#fff;color:var(--marine);border-color:var(--marine)}
+.btn--contour:hover{background:var(--marine);color:#fff}
+.btn--vert{background:var(--vert-fonce);border-color:var(--vert-fonce)}
+.btn--vert:hover{background:#38650a;border-color:#38650a}
+.rangee-btn{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
 
-/* ----- Hero (hub) ----- */
-.hero{padding-block:clamp(2.5rem,6vw,5rem) clamp(2.5rem,5vw,4rem);overflow:hidden}
-.hero__grille{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(2rem,5vw,4.5rem);align-items:center}
-.hero h1{margin-bottom:.45em}
-.cadre-photo{position:relative;margin:0 0 0 clamp(0rem,2vw,1.5rem)}
-.cadre-photo__img{position:relative}
-.cadre-photo__img::before{ /* écho du contour arrondi du logo Pôle Santé */
-  content:"";position:absolute;inset:-14px 14px 14px -14px;border:3px solid var(--vert);border-radius:calc(var(--r-grand) + 8px);z-index:0}
-.cadre-photo img{position:relative;z-index:1;border-radius:var(--r-grand);width:100%;aspect-ratio:3/2.4;object-fit:cover;object-position:35% 50%}
-.cadre-photo figcaption{font-size:.95rem;color:var(--encre-doux);margin-top:1.4rem}
-@media (max-width:860px){
-  .hero__grille{grid-template-columns:1fr}
-  .cadre-photo{margin:0 0 0 14px}
-}
+/* ----- Photos posées sur un aplat vert décalé (signature visuelle du site de la pharmacie) ----- */
+.photo-aplat{position:relative;margin:0 18px 18px 0}
+.photo-aplat::after{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--vert);z-index:0}
+.photo-aplat img{position:relative;z-index:1;width:100%}
+
+/* ----- Hero (accueil) ----- */
+.hero{padding-block:clamp(2.2rem,5vw,4rem) clamp(2.6rem,5vw,4.2rem);background:var(--gris)}
+.hero__grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,5vw,4rem);align-items:center}
+.cadre-photo{margin:0}
+.cadre-photo img{aspect-ratio:4/3;object-fit:cover;object-position:30% 60%}
+.cadre-photo figcaption{font-size:.92rem;color:var(--texte-doux);margin-top:1.6rem}
+@media (max-width:860px){.hero__grille{grid-template-columns:1fr}}
 
 /* ----- Sections ----- */
-.section{padding-block:clamp(2.8rem,6vw,5rem)}
+.section{padding-block:clamp(2.6rem,5.5vw,4.4rem)}
 .section--blanc{background:var(--blanc)}
-.section--bleu{background:var(--bleu-pale)}
+.section--bleu{background:var(--marine-pale)}
 .section--vert{background:var(--vert-pale)}
-.section__tete{margin-bottom:2.2rem}
-.section__tete p{margin-bottom:0}
+.section__tete{margin-bottom:2rem;text-align:center}
+.section__tete h2::after,.titre-centre::after{content:"";display:block;width:56px;height:4px;background:var(--vert);margin:.6rem auto 0}
+.section__tete p{margin-inline:auto;margin-bottom:0}
 
-/* ----- Les trois espaces (hub) : l'icône fournie fait office de titre visuel ----- */
-.espaces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.2rem,3vw,2.2rem);list-style:none;margin:0;padding:0;max-width:none}
-.espace{display:flex;flex-direction:column;background:var(--blanc);border:2px solid var(--filet);border-radius:var(--r-grand);padding:1.4rem 1.4rem 1.6rem;text-decoration:none;color:inherit;height:100%}
-.espace:hover{border-color:var(--bleu)}
-.espace:hover .espace__lien{background:var(--encre);color:#fff}
-.espace img{width:min(100%,210px);margin:0 auto 1.2rem}
-.espace h3{margin-bottom:.4rem}
-.espace p{color:var(--encre-doux);margin-bottom:1.2rem}
-.espace__lien{margin-top:auto;align-self:flex-start;display:inline-block;padding:.55rem 1.1rem;border-radius:999px;border:2px solid var(--encre);font-weight:600;font-size:1rem}
+/* ----- Les trois espaces (accueil) ----- */
+.espaces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,1.8rem);list-style:none;margin:0;padding:0;max-width:none}
+.espace{display:flex;flex-direction:column;background:var(--blanc);border:1px solid var(--filet);border-top:5px solid var(--vert);border-radius:var(--r);padding:1.3rem 1.3rem 1.5rem;text-decoration:none;color:inherit;height:100%}
+.espace:hover{border-color:var(--marine);border-top-color:var(--marine)}
+.espace:hover .espace__lien{background:var(--marine);color:#fff}
+.espace img{width:min(100%,190px);margin:0 auto 1.1rem}
+.espace h3{margin-bottom:.4rem;color:var(--marine)}
+.espace p{color:var(--texte-doux);margin-bottom:1.2rem}
+.espace__lien{margin-top:auto;align-self:flex-start;display:inline-block;padding:.5rem 1rem;border-radius:var(--r);border:2px solid var(--marine);color:var(--marine);font-weight:500;font-size:.98rem}
 @media (max-width:860px){
   .espaces{grid-template-columns:1fr}
   .espace{flex-direction:row;flex-wrap:wrap;gap:0 1.2rem;align-items:center}
-  .espace img{width:120px;margin:0}
+  .espace img{width:110px;margin:0}
   .espace__texte{flex:1 1 14rem}
 }
-@media (max-width:480px){.espace img{width:96px}}
+@media (max-width:480px){.espace img{width:90px}}
 
-/* ----- Bloc « comment ça se passe » (vraie séquence : numérotation justifiée) ----- */
-.etapes{list-style:none;margin:0;padding:0;max-width:none;display:grid;gap:1.1rem;counter-reset:etape}
-.etapes li{counter-increment:etape;display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;align-items:start;background:var(--blanc);border-radius:var(--r-moyen);padding:1.1rem 1.3rem;border:1px solid var(--filet)}
-.etapes li::before{content:counter(etape);font-family:var(--f-titre);font-weight:700;font-size:1.5rem;line-height:1;width:3.2rem;height:3.2rem;border-radius:50%;background:var(--vert);color:var(--encre);display:grid;place-items:center}
-.etapes strong{display:block;font-family:var(--f-titre);font-size:1.3rem;font-weight:600;line-height:1.2;margin-bottom:.2rem}
-.etapes p{margin:0;color:var(--encre-doux)}
+/* ----- Étapes (vraie séquence) ----- */
+.etroit>h2{text-align:center}
+.etroit>h2::after{content:"";display:block;width:56px;height:4px;background:var(--vert);margin:.6rem auto 0}
+.etapes{list-style:none;margin:1.6rem 0 0;padding:0;max-width:none;display:grid;gap:1rem;counter-reset:etape}
+.etapes li{counter-increment:etape;display:grid;grid-template-columns:3rem 1fr;gap:1rem;align-items:start;background:var(--blanc);border-radius:var(--r);padding:1.1rem 1.3rem;border:1px solid var(--filet)}
+.etapes li::before{content:counter(etape);font-family:var(--f-titre);font-weight:700;font-size:1.4rem;width:3rem;height:3rem;border-radius:50%;background:var(--vert);color:#fff;display:grid;place-items:center}
+.etapes strong{display:block;font-family:var(--f-titre);font-size:1.22rem;font-weight:700;line-height:1.25;margin-bottom:.2rem;color:var(--marine)}
+.etapes p{margin:0;color:var(--texte-doux)}
 
-/* ----- Page espace : en-tête ----- */
-.page-tete{padding-block:clamp(2.2rem,5vw,4rem) clamp(2rem,4vw,3rem)}
-.page-tete__grille{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
-.page-tete__icone{justify-self:center;width:min(100%,260px)}
-.fil{font-size:.98rem;margin-bottom:1.2rem;color:var(--encre-doux)}
+/* ----- En-tête des pages espaces ----- */
+.page-tete{padding-block:clamp(2rem,4.5vw,3.4rem);background:var(--gris)}
+.page-tete__grille{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
+.page-tete__icone{justify-self:center;width:min(100%,230px)}
+.fil{font-size:.95rem;margin-bottom:1rem;color:var(--texte-doux)}
 .fil ol{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem .6rem;margin:0;padding:0;max-width:none}
-.fil li+li::before{content:"/";margin-right:.6rem;color:var(--filet)}
-.fil a{color:var(--encre-doux)}
-@media (max-width:760px){.page-tete__grille{grid-template-columns:1fr}.page-tete__icone{justify-self:start;width:120px;order:-1}}
+.fil li+li::before{content:"›";margin-right:.6rem;color:var(--texte-doux)}
+.fil a{color:var(--texte-doux)}
+@media (max-width:760px){.page-tete__grille{grid-template-columns:1fr}.page-tete__icone{justify-self:start;width:110px;order:-1}}
 
 /* ----- Photo + texte ----- */
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.8rem,4.5vw,3.8rem);align-items:center}
 .duo figure{margin:0}
-.duo img{border-radius:var(--r-grand);width:100%}
-.duo figcaption{font-size:.92rem;color:var(--encre-doux);margin-top:.6rem}
+.duo figcaption{font-size:.9rem;color:var(--texte-doux);margin-top:1.6rem}
 @media (max-width:800px){.duo{grid-template-columns:1fr}}
 
-/* ----- Listes à pastilles ----- */
-.pastilles{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
-.pastilles li{position:relative;padding-left:1.9rem;max-width:var(--mesure)}
-.pastilles li::before{content:"";position:absolute;left:0;top:.5em;width:.95rem;height:.95rem;border-radius:50%;background:var(--vert);box-shadow:inset 0 0 0 3px var(--blanc),0 0 0 2px var(--vert)}
+/* ----- Puces ----- */
+.pastilles{list-style:none;margin:0;padding:0;display:grid;gap:.65rem}
+.pastilles li{position:relative;padding-left:1.8rem;max-width:var(--mesure)}
+.pastilles li::before{content:"";position:absolute;left:.15rem;top:.62em;width:.65rem;height:.65rem;background:var(--vert);border-radius:2px;transform:rotate(45deg)}
 
-/* ----- Entretiens : liste des situations ----- */
-.situations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr));gap:1.1rem;list-style:none;margin:0;padding:0;max-width:none}
-.situation{display:grid;grid-template-columns:76px 1fr;gap:1rem;align-items:start;background:var(--blanc);border:1px solid var(--filet);border-radius:var(--r-moyen);padding:1.1rem 1.2rem}
-.situation img,.situation svg{width:76px;height:auto}
-.situation h3{font-size:1.25rem;margin-bottom:.25rem}
-.situation p{margin:0;font-size:1.02rem;color:var(--encre-doux);line-height:1.45}
+/* ----- Entretiens : situations ----- */
+.situations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1rem;list-style:none;margin:0;padding:0;max-width:none}
+.situation{display:grid;grid-template-columns:70px 1fr;gap:1rem;align-items:start;background:var(--blanc);border:1px solid var(--filet);border-left:4px solid var(--vert);border-radius:var(--r);padding:1rem 1.2rem}
+.situation img,.situation svg{width:70px;height:auto}
+.situation h3{font-size:1.15rem;margin-bottom:.25rem;color:var(--marine)}
+.situation p{margin:0;font-size:1rem;color:var(--texte-doux);line-height:1.5}
 
-/* ----- Prévention : trois dépistages ----- */
-.depistages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;list-style:none;margin:0;padding:0;max-width:none}
-.depistage{background:var(--blanc);border-radius:var(--r-moyen);border:1px solid var(--filet);padding:1.4rem}
-.depistage h3{margin-bottom:.8rem}
+/* ----- Prévention : dépistages ----- */
+.depistages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;list-style:none;margin:0;padding:0;max-width:none}
+.depistage{background:var(--blanc);border-radius:var(--r);border:1px solid var(--filet);border-top:5px solid var(--marine);padding:1.3rem}
+.depistage h3{margin-bottom:.8rem;color:var(--marine)}
 .depistage dl{margin:0;display:grid;gap:.7rem}
-.depistage dt{font-weight:600;font-size:.98rem;color:var(--encre-doux)}
-.depistage dd{margin:0;font-size:1.12rem}
+.depistage dt{font-weight:700;font-size:.9rem;color:var(--vert-fonce)}
+.depistage dd{margin:0}
 @media (max-width:860px){.depistages{grid-template-columns:1fr}}
 
-/* ----- Tranches d'âge du bilan prévention ----- */
-.ages{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;margin:1rem 0 1.4rem;padding:0;max-width:none}
-.ages li{padding:.5rem 1rem;border-radius:999px;background:var(--blanc);border:2px solid var(--bleu);font-family:var(--f-titre);font-weight:600;font-size:1.2rem}
+.ages{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:1rem 0 1.4rem;padding:0;max-width:none}
+.ages li{padding:.45rem .95rem;border-radius:var(--r);background:var(--marine);color:#fff;font-family:var(--f-titre);font-weight:700;font-size:1.1rem}
 
 /* ----- Encadrés ----- */
-.encadre{border-radius:var(--r-moyen);padding:1.2rem 1.4rem;background:var(--blanc);border:1px solid var(--filet);max-width:var(--mesure)}
+.encadre{border-radius:var(--r);padding:1.2rem 1.4rem;background:var(--blanc);border:1px solid var(--filet);max-width:var(--mesure)}
+.encadre h3{color:var(--marine)}
 .encadre p:last-child{margin-bottom:0}
-.encadre--urgence{background:var(--urgence);border:2px solid var(--urgence-bord)}
-.encadre--urgence strong{font-family:var(--f-titre);font-size:1.3rem}
+.encadre--urgence{background:var(--urgence);border:2px solid var(--orange)}
+.encadre--urgence strong{font-family:var(--f-titre);font-size:1.25rem;color:#8a3d00}
 
 /* ----- FAQ ----- */
-.faq{max-width:var(--mesure);display:grid;gap:.7rem}
-.faq details{background:var(--blanc);border:1px solid var(--filet);border-radius:var(--r-moyen)}
-.faq summary{cursor:pointer;padding:1rem 1.2rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq{max-width:var(--mesure);display:grid;gap:.6rem;margin-inline:auto}
+.faq details{background:var(--blanc);border:1px solid var(--filet);border-radius:var(--r)}
+.faq summary{cursor:pointer;padding:.95rem 1.2rem;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:var(--f-titre);font-size:1.6rem;line-height:1;color:var(--bleu-texte)}
+.faq summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--vert-fonce)}
 .faq details[open] summary::after{content:"–"}
 .faq details>div{padding:0 1.2rem 1rem}
-.faq details p{margin-bottom:.6em}
+.section>.conteneur>h2{text-align:center}
+.section>.conteneur>h2::after{content:"";display:block;width:56px;height:4px;background:var(--vert);margin:.6rem auto 1.4rem}
 
-/* ----- Contact / infos pratiques ----- */
+/* ----- Contact ----- */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
-.contact dl{margin:0;display:grid;gap:1rem}
-.contact dt{font-weight:600;font-size:.98rem;color:var(--encre-doux)}
-.contact dd{margin:0;font-size:1.2rem}
-.contact dd a{font-weight:600}
+.contact h2{text-align:left}
+.contact dl{margin:0;display:grid;gap:.9rem;background:#fff;border-radius:var(--r);padding:1.3rem 1.4rem;border:1px solid var(--filet)}
+.contact dt{font-weight:700;font-size:.9rem;color:var(--vert-fonce)}
+.contact dd{margin:0;font-size:1.1rem}
+.contact dd a{font-weight:500}
 @media (max-width:760px){.contact{grid-template-columns:1fr}}
 
-/* ----- Autres espaces (bas de page) ----- */
+/* ----- Autres espaces ----- */
 .autres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;list-style:none;margin:0;padding:0;max-width:none}
-.autres a{display:grid;grid-template-columns:64px 1fr;gap:1rem;align-items:center;padding:1rem 1.2rem;border-radius:var(--r-moyen);background:var(--blanc);border:2px solid var(--filet);text-decoration:none;color:var(--encre);font-family:var(--f-titre);font-weight:600;font-size:1.25rem;line-height:1.15}
-.autres a:hover{border-color:var(--bleu)}
-.autres img{width:64px}
+.autres a{display:grid;grid-template-columns:60px 1fr;gap:1rem;align-items:center;padding:.9rem 1.1rem;border-radius:var(--r);background:var(--blanc);border:1px solid var(--filet);text-decoration:none;color:var(--marine);font-family:var(--f-titre);font-weight:700;font-size:1.15rem;line-height:1.2}
+.autres a:hover{border-color:var(--marine)}
+.autres img{width:60px}
 
-/* ----- Pied de page ----- */
-.pied{background:var(--encre);color:#e8eef7;padding-block:2.6rem 2rem;font-size:1rem}
-.pied a{color:#fff}
+/* ----- Pied de page : gris clair, comme le site de la pharmacie ----- */
+.pied{background:var(--gris);color:var(--texte);padding-block:2.6rem 2rem;font-size:.97rem;border-top:4px solid var(--vert)}
+.pied a{color:var(--marine)}
 .pied__haut{display:flex;flex-wrap:wrap;gap:1.4rem 3rem;align-items:center;margin-bottom:1.8rem}
 .pied__logos{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center}
-.pied__logos img{height:56px;width:auto;background:#fff;border-radius:12px;padding:6px 10px}
-.pied h2{font-size:1.15rem;color:#fff;margin-bottom:.5rem}
-.pied__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.6rem 2.4rem}
+.pied__logos img{height:52px;width:auto}
+.pied h2{font-size:1.05rem;color:var(--marine);margin-bottom:.5rem;text-align:left}
+.pied h2::after{display:none}
+.pied__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1.6rem 2.4rem}
 .pied ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem;max-width:none}
 .pied p{max-width:none;margin-bottom:.5rem}
-.pied__mentions{border-top:1px solid #3a4a6d;margin-top:1.8rem;padding-top:1.2rem;color:#c3cfe3;font-size:.92rem}
+.pied__mentions{border-top:1px solid #d9dcdf;margin-top:1.8rem;padding-top:1.2rem;color:var(--texte-doux);font-size:.9rem}
 .pied__mentions p{max-width:none}
 
 [hidden]{display:none!important}
-
-@media print{
-  .entete,.pied,.rangee-btn,.nav{display:none}
-  body{background:#fff;font-size:12pt}
-}
+@media print{.entete,.pied,.rangee-btn,.nav{display:none}body{font-size:12pt}}

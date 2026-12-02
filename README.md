@@ -30,7 +30,7 @@ Le site fonctionne sans base de données ni outil de compilation. Pour le tester
 
 ## Adapter le site à une autre pharmacie
 
-1. Remplacer `assets/img/logo-client.png` et `assets/img/facade-client.jpg`.
+1. Remplacer `assets/img/logo-client.png` et `assets/img/accueil-patients.jpg` (photo d'accueil), ainsi que les photos des espaces.
 2. Modifier `assets/js/client-config.js` : nom, commune, coordonnées, couleur des boutons. Un champ vide est masqué.
 3. Remplacer « Pharmacie du Marigot » dans les fichiers HTML (le texte par défaut, utilisé si JavaScript est désactivé et par les moteurs de recherche).
 
@@ -44,6 +44,6 @@ Le site fonctionne sans base de données ni outil de compilation. Pour le tester
 ## Points à valider avant mise en ligne
 
 - Horaires d'ouverture de la pharmacie (champ vide, donc masqué, dans `client-config.js`).
-- La photo de la cabine de téléconsultation est une illustration générée par IA : elle est légendée « Illustration ». La remplacer par une photo réelle de la cabine dès l'installation.
+- La photo de l'espace entretiens est une illustration (légendée comme telle) : des textes illisibles apparaissent sur les dépliants. La remplacer par une photo réelle dès que possible.
 - L'icône « entretien BPM » représente un tensiomètre ; dans le Pôle Santé, BPM désigne le bilan partagé de médication. Une icône « boîte de médicaments / pilulier » serait plus juste.
 - Relecture par le pharmacien titulaire, M. Sébastien Narèce.

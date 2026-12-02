@@ -10,8 +10,8 @@ window.POLE_SANTE_CLIENT = {
   pharmacist: "Sébastien Narèce",   // pharmacien titulaire
   logo:    "assets/img/logo-client.png",
   logoAlt: "Pharmacie du Marigot",
-  photo:   "assets/img/facade-client.jpg",
-  photoAlt:"La façade de la Pharmacie du Marigot",
+  photo:   "assets/img/accueil-patients.jpg",
+  photoAlt:"Le pharmacien échange avec une patiente devant l'entrée de la Pharmacie du Marigot",
 
   /* Coordonnées affichées aux patients */
   phone:   "05 96 53 51 15",
