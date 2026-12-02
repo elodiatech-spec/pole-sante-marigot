@@ -251,3 +251,8 @@ ul,ol{max-width:var(--mesure)}
 .sommaire{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem}
 .sommaire a{padding:.45rem .9rem;border-radius:var(--r);background:#fff;border:1px solid var(--marine);color:var(--marine);text-decoration:none;font-weight:500;font-size:.95rem}
 .sommaire a:hover{background:var(--marine);color:#fff}
+
+/* Mention accessibilité PMR (accueil) */
+.pmr{display:flex;align-items:center;gap:1rem;margin:1.5rem 0 0;padding:.8rem 1rem;background:#fff;border:1px solid var(--filet);border-left:5px solid var(--marine);border-radius:var(--r);max-width:34rem;font-size:.97rem;line-height:1.45}
+.pmr img{width:52px;height:auto;flex:none}
+.pmr strong{display:block;color:var(--marine)}
