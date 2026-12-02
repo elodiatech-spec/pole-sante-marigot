@@ -97,7 +97,7 @@ ul,ol{max-width:var(--mesure)}
 .photo-aplat img{position:relative;z-index:1;width:100%}
 
 /* ----- Hero (accueil) ----- */
-.hero{padding-block:clamp(2.2rem,5vw,4rem) clamp(2.6rem,5vw,4.2rem);background:var(--gris)}
+.hero{padding-block:clamp(1.8rem,4vw,3rem);background:var(--gris)}
 .hero__grille{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(2rem,5vw,4rem);align-items:center}
 .cadre-photo{margin:0}
 .cadre-photo img{aspect-ratio:4/3;object-fit:cover;object-position:30% 60%}
@@ -105,11 +105,11 @@ ul,ol{max-width:var(--mesure)}
 @media (max-width:860px){.hero__grille{grid-template-columns:1fr}}
 
 /* ----- Sections ----- */
-.section{padding-block:clamp(2.6rem,5.5vw,4.4rem)}
+.section{padding-block:clamp(1.8rem,3.6vw,2.8rem)}
 .section--blanc{background:var(--blanc)}
 .section--bleu{background:var(--marine-pale)}
 .section--vert{background:var(--vert-pale)}
-.section__tete{margin-bottom:2rem;text-align:center}
+.section__tete{margin-bottom:1.5rem;text-align:center}
 .section__tete h2::after,.titre-centre::after{content:"";display:block;width:56px;height:4px;background:var(--vert);margin:.6rem auto 0}
 .section__tete p{margin-inline:auto;margin-bottom:0}
 
@@ -133,14 +133,14 @@ ul,ol{max-width:var(--mesure)}
 /* ----- Étapes (vraie séquence) ----- */
 .etroit>h2{text-align:center}
 .etroit>h2::after{content:"";display:block;width:56px;height:4px;background:var(--vert);margin:.6rem auto 0}
-.etapes{list-style:none;margin:1.6rem 0 0;padding:0;max-width:none;display:grid;gap:1rem;counter-reset:etape}
+.etapes{list-style:none;margin:1.2rem 0 0;padding:0;max-width:none;display:grid;gap:1rem;counter-reset:etape}
 .etapes li{counter-increment:etape;display:grid;grid-template-columns:3rem 1fr;gap:1rem;align-items:start;background:var(--blanc);border-radius:var(--r);padding:1.1rem 1.3rem;border:1px solid var(--filet)}
 .etapes li::before{content:counter(etape);font-family:var(--f-titre);font-weight:700;font-size:1.4rem;width:3rem;height:3rem;border-radius:50%;background:var(--vert);color:#fff;display:grid;place-items:center}
 .etapes strong{display:block;font-family:var(--f-titre);font-size:1.22rem;font-weight:700;line-height:1.25;margin-bottom:.2rem;color:var(--marine)}
 .etapes p{margin:0;color:var(--texte-doux)}
 
 /* ----- En-tête des pages espaces ----- */
-.page-tete{padding-block:clamp(2rem,4.5vw,3.4rem);background:var(--gris)}
+.page-tete{padding-block:clamp(1.6rem,3.5vw,2.6rem);background:var(--gris)}
 .page-tete__grille{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
 .page-tete__icone{justify-self:center;width:min(100%,230px)}
 .fil{font-size:.95rem;margin-bottom:1rem;color:var(--texte-doux)}
@@ -195,7 +195,7 @@ ul,ol{max-width:var(--mesure)}
 .faq details[open] summary::after{content:"–"}
 .faq details>div{padding:0 1.2rem 1rem}
 .section>.conteneur>h2{text-align:center}
-.section>.conteneur>h2::after{content:"";display:block;width:56px;height:4px;background:var(--vert);margin:.6rem auto 1.4rem}
+.section>.conteneur>h2::after{content:"";display:block;width:56px;height:4px;background:var(--vert);margin:.6rem auto 1.1rem}
 
 /* ----- Contact ----- */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
@@ -228,3 +228,26 @@ ul,ol{max-width:var(--mesure)}
 
 [hidden]{display:none!important}
 @media print{.entete,.pied,.rangee-btn,.nav{display:none}body{font-size:12pt}}
+
+/* Deux sections blanches qui se suivent : pas de double marge */
+.section--blanc+.section--blanc,.section:not([class*="section--"])+.section--blanc,.section--blanc+.section:not([class*="section--"]){padding-top:0}
+.duo--haut{align-items:start}
+.duo--guides{margin-top:1.6rem;align-items:center}
+.duo--guides figure img{border:1px solid var(--filet);border-radius:var(--r)}
+.duo--guides figcaption{margin-top:.6rem}
+.encadre--info{border-left:5px solid var(--marine)}
+
+/* Mention « dispositif de l'Assurance Maladie » */
+.dispositif-am{display:flex;align-items:center;gap:.9rem;margin:1.1rem 0 0;padding:.7rem 1rem;background:#fff;border:1px solid var(--filet);border-radius:var(--r);font-size:.95rem;font-weight:500;color:var(--marine);max-width:30rem}
+.dispositif-am img{width:96px;height:auto;flex:none}
+
+/* Documentation officielle */
+.doc-officielle{display:flex;align-items:center;gap:1rem;margin-top:1.2rem;padding:.8rem;background:var(--gris);border-radius:var(--r)}
+.doc-officielle img{width:170px;flex:none}
+.doc-officielle p{margin:0;font-size:.97rem;color:var(--texte-doux)}
+@media (max-width:480px){.doc-officielle{flex-direction:column;align-items:flex-start}}
+
+/* Sommaire de page (prévention) */
+.sommaire{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.3rem}
+.sommaire a{padding:.45rem .9rem;border-radius:var(--r);background:#fff;border:1px solid var(--marine);color:var(--marine);text-decoration:none;font-weight:500;font-size:.95rem}
+.sommaire a:hover{background:var(--marine);color:#fff}
