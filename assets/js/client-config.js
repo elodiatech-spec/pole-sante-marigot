@@ -17,7 +17,7 @@ window.POLE_SANTE_CLIENT = {
   phone:   "05 96 53 51 15",
   email:   "pharmaciedumarigot@gmail.com",
   address: "68 Rue Principale, 97225 Le Marigot",
-  hours:   [],          // ex. ["Lundi au vendredi : 8h – 18h", "Samedi : 8h – 13h"]
+  hours:   ["Du lundi au vendredi : 7 h 30 – 19 h", "Samedi : 8 h – 18 h"],
   contactUrl: "https://pharmacie-marigot.mesoigner.fr/contact",   // formulaire de contact en ligne
   rdvUrl:  "",          // lien de prise de rendez-vous en ligne, si la pharmacie en a un
 

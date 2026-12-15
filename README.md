@@ -15,6 +15,7 @@ assets/css/style.css               Styles communs
 assets/js/client-config.js         Données de la pharmacie (le seul fichier à modifier)
 assets/js/site.js                  Personnalisation automatique
 assets/img/                        Logos, icônes, photos (issus du Drive ElodiaTech)
+assets/video/                      Vidéo de présentation (accueil, au-dessus de « Comment en profiter ») et son image d'aperçu
 assets/fonts/                      Polices Barlow hébergées sur le site (aucun appel à Google Fonts)
 ```
 
@@ -30,9 +31,10 @@ Le site fonctionne sans base de données ni outil de compilation. Pour le tester
 
 ## Adapter le site à une autre pharmacie
 
-1. Remplacer `assets/img/logo-client.png` et `assets/img/accueil-patients.jpg` (photo d'accueil), ainsi que les photos des espaces.
-2. Modifier `assets/js/client-config.js` : nom, commune, coordonnées, couleur des boutons. Un champ vide est masqué.
-3. Remplacer « Pharmacie du Marigot » dans les fichiers HTML (le texte par défaut, utilisé si JavaScript est désactivé et par les moteurs de recherche).
+1. Remplacer `assets/video/pole-sante-marigot.mp4` et son aperçu par la vidéo de la pharmacie (MP4 H.264 720p, environ 5 Mo).
+2. Remplacer `assets/img/logo-client.png` et `assets/img/accueil-patients.jpg` (photo d'accueil), ainsi que les photos des espaces.
+3. Modifier `assets/js/client-config.js` : nom, commune, coordonnées, couleur des boutons. Un champ vide est masqué.
+4. Remplacer « Pharmacie du Marigot » dans les fichiers HTML (le texte par défaut, utilisé si JavaScript est désactivé et par les moteurs de recherche).
 
 ## Règles de contenu respectées
 
